@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Happy Birthday Luna ❤️ — Infinity</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   TOKENS
+================================================================ */
+:root{
+  --c-bg: #050507;
+  --c-bg-soft: #0a0a12;
+  --c-blue: #34d6ff;
+  --c-blue-deep: #1c7fb3;
+  --c-purple: #a565ff;
+  --c-purple-deep: #5b2aa8;
+  --c-white: #eaf6ff;
+  --c-dim: #9aa3b8;
+  --glass-bg: rgba(255,255,255,0.045);
+  --glass-bg-strong: rgba(255,255,255,0.07);
+  --glass-border: rgba(255,255,255,0.10);
+  --shadow-blue: 0 0 40px rgba(52,214,255,0.35);
+  --shadow-purple: 0 0 40px rgba(165,101,255,0.35);
+  --font-display: 'Cinzel', serif;
+  --font-tech: 'Orbitron', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background: var(--c-bg);
+  color: var(--c-white);
+  font-family: var(--font-body);
+  overflow-x:hidden;
+  width:100%;
+  min-height:100vh;
+}
+::selection{ background: var(--c-purple); color:#fff; }
+::-webkit-scrollbar{ width:8px; }
+::-webkit-scrollbar-track{ background:#000; }
+::-webkit-scrollbar-thumb{ background:linear-gradient(var(--c-blue), var(--c-purple)); border-radius:10px; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+
+/* ================================================================
+   GLOBAL BACKGROUND LAYERS
+================================================================ */
+#bg-canvas{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  z-index:-3;
+  background: radial-gradient(ellipse at 50% 0%, #0c1424 0%, #050507 55%, #030304 100%);
+}
+.bg-glow{
+  position:fixed; border-radius:50%;
+  filter: blur(90px); opacity:0.55; z-index:-2; pointer-events:none;
+}
+.bg-glow.blue{ width:46vw; height:46vw; background: var(--c-blue); top:-12%; left:-10%; }
+.bg-glow.purple{ width:50vw; height:50vw; background: var(--c-purple); bottom:-15%; right:-12%; }
+
+.grain-overlay{
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+#cursor-glow{
+  position:fixed; top:0; left:0;
+  width:34px; height:34px; border-radius:50%;
+  border:1.5px solid rgba(165,101,255,0.85);
+  box-shadow: 0 0 18px 2px rgba(52,214,255,0.55), 0 0 40px 10px rgba(165,101,255,0.25), inset 0 0 12px rgba(52,214,255,0.6);
+  transform: translate(-50%,-50%);
+  pointer-events:none; z-index:9999; mix-blend-mode: screen;
+  transition: width .25s, height .25s, opacity .3s; opacity:0;
+}
+#cursor-glow::before{
+  content:''; position:absolute; inset:7px; border-radius:50%;
+  border:1px solid rgba(234,246,255,0.7);
+}
+@media (hover:hover) and (pointer:fine){ #cursor-glow{ opacity:1; } }
+#cursor-glow.expand{ width:64px; height:64px; }
+
+#lightning-flash{
+  position:fixed; inset:0; z-index:5;
+  background: linear-gradient(120deg, rgba(190,225,255,0.0), rgba(190,225,255,0.85), rgba(165,101,255,0.0));
+  opacity:0; pointer-events:none; mix-blend-mode: screen;
+}
+
+/* ================================================================
+   LOADING SCREEN
+================================================================ */
+#loading-screen{
+  position:fixed; inset:0; z-index:10000;
+  background:#030304;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+}
+.loader-ring{
+  width:84px; height:84px; border-radius:50%;
+  border:2px solid transparent;
+  border-top-color: var(--c-blue); border-right-color: var(--c-purple);
+  animation: spin 1.1s linear infinite; box-shadow: var(--shadow-blue); position:relative;
+}
+.loader-ring::after{
+  content:''; position:absolute; inset:14px; border-radius:50%;
+  border:1px solid rgba(234,246,255,0.35); animation: spin 2.2s linear infinite reverse;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.loader-text{ font-family: var(--font-tech); letter-spacing:3px; font-size:0.85rem; color: var(--c-dim); text-transform:uppercase; }
+.loader-text span{ color: var(--c-blue); }
+
+/* ================================================================
+   SHARED UI
+================================================================ */
+.glass{
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 22px;
+}
+.glow-text{ text-shadow: 0 0 12px rgba(52,214,255,0.55), 0 0 32px rgba(165,101,255,0.35); }
+.eyebrow{ font-family: var(--font-tech); font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--c-blue); opacity:0.85; }
+
+.btn{
+  position:relative; display:inline-flex; align-items:center; gap:10px;
+  padding: 16px 38px; font-family: var(--font-tech); font-size: 0.82rem;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--c-white);
+  background: linear-gradient(135deg, rgba(52,214,255,0.16), rgba(165,101,255,0.16));
+  border: 1px solid rgba(165,101,255,0.55); border-radius: 999px; overflow:hidden;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.btn:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(52,214,255,0.25), 0 10px 30px rgba(165,101,255,0.25); border-color: var(--c-blue); }
+.btn:active{ transform: translateY(-1px) scale(0.98); }
+.btn::before{
+  content:''; position:absolute; top:0; left:-60%; width:40%; height:100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg); transition: left .6s ease;
+}
+.btn:hover::before{ left:130%; }
+
+.btn-ghost{ background:transparent; border:1px solid rgba(234,246,255,0.18); color: var(--c-dim); }
+.btn-ghost:hover{ color:var(--c-white); border-color:var(--c-blue); box-shadow:0 0 20px rgba(52,214,255,0.18); }
+.btn-row{ display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; }
+
+.energy-ring{
+  position:absolute; border-radius:50%;
+  border: 1.5px solid rgba(52,214,255,0.35);
+  box-shadow: inset 0 0 30px rgba(165,101,255,0.18), 0 0 30px rgba(52,214,255,0.12);
+  pointer-events:none;
+}
+.energy-ring.spin-slow{ animation: spin 24s linear infinite; }
+.energy-ring.spin-rev{ animation: spin 18s linear infinite reverse; }
+
+.dom-particle{
+  position:absolute; width:5px; height:5px; border-radius:50%;
+  background: var(--c-blue); box-shadow: 0 0 10px 3px rgba(52,214,255,0.7);
+  opacity:0.7; pointer-events:none; animation: floatUp linear infinite;
+}
+.dom-particle.purple{ background: var(--c-purple); box-shadow: 0 0 10px 3px rgba(165,101,255,0.7); }
+@keyframes floatUp{
+  0%{ transform: translateY(0) translateX(0); opacity:0; }
+  10%{ opacity:0.8; } 90%{ opacity:0.6; }
+  100%{ transform: translateY(-110vh) translateX(20px); opacity:0; }
+}
+
+.heart-particle{
+  position:absolute; font-size:1.1rem; opacity:0.85; pointer-events:none;
+  animation: heartFloat linear infinite; filter: drop-shadow(0 0 8px rgba(165,101,255,0.6));
+}
+@keyframes heartFloat{
+  0%{ transform: translateY(10vh) scale(0.7) rotate(0deg); opacity:0; }
+  12%{ opacity:0.9; }
+  100%{ transform: translateY(-80vh) scale(1.1) rotate(25deg); opacity:0; }
+}
+
+.reveal{ opacity:0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in-view{ opacity:1; transform: translateY(0); }
+
+/* ================================================================
+   CUTE ANIMAL ANIMATIONS
+================================================================ */
+.animal-wrap{
+  position:absolute; pointer-events:none; z-index:3;
+  filter: drop-shadow(0 0 10px rgba(165,101,255,0.4));
+}
+
+/* Panda walking */
+@keyframes pandaWalk{
+  0%{ transform: translateX(-130px); opacity:0; }
+  5%{ opacity:1; }
+  95%{ opacity:1; }
+  100%{ transform: translateX(calc(100vw + 130px)); opacity:0; }
+}
+.panda-walk{ animation: pandaWalk 18s linear infinite; }
+
+/* Panda body bob while walking */
+@keyframes pandaBodyBob{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-5px); }
+}
+
+/* Cat waving */
+@keyframes catWave{
+  0%,100%{ transform: translateY(0) scaleX(1); }
+  25%{ transform: translateY(-8px) scaleX(1); }
+  50%{ transform: translateY(-14px) scaleX(1); }
+  75%{ transform: translateY(-6px) scaleX(1); }
+}
+.cat-float{ animation: catWave 4s ease-in-out infinite; }
+
+/* Bunny hopping */
+@keyframes bunnyHop{
+  0%,100%{ transform: translateY(0) scaleY(1); }
+  30%{ transform: translateY(-28px) scaleY(1.05); }
+  60%{ transform: translateY(0) scaleY(0.88); }
+  70%{ transform: translateY(-6px) scaleY(1.02); }
+  80%{ transform: translateY(0) scaleY(1); }
+}
+.bunny-hop{ animation: bunnyHop 1.6s cubic-bezier(.36,.07,.19,.97) infinite; }
+
+/* Raccoon peeking */
+@keyframes raccoonPeek{
+  0%,35%{ transform: translateY(75%); }
+  15%,55%{ transform: translateY(0); }
+  75%,100%{ transform: translateY(75%); }
+}
+.raccoon-peek{ animation: raccoonPeek 6s ease-in-out infinite; }
+
+/* Dog tail wag (via rotation) */
+@keyframes tailWag{
+  0%,100%{ transform: rotate(-25deg); }
+  50%{ transform: rotate(25deg); }
+}
+@keyframes dogBounce{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-6px); }
+}
+.dog-bounce{ animation: dogBounce 1.2s ease-in-out infinite; }
+
+/* Hamster running */
+@keyframes hamsterRun{
+  0%{ transform: translateX(-120px) scaleX(1); opacity:0; }
+  5%{ opacity:1; }
+  48%{ transform: translateX(calc(100vw + 50px)) scaleX(1); opacity:1; }
+  49%{ transform: translateX(calc(100vw + 50px)) scaleX(-1); opacity:0; }
+  55%{ opacity:1; }
+  98%{ transform: translateX(-100px) scaleX(-1); opacity:1; }
+  99%{ opacity:0; }
+  100%{ transform: translateX(-120px) scaleX(1); opacity:0; }
+}
+.hamster-run{ animation: hamsterRun 10s linear infinite; bottom:60px; }
+
+/* Red panda spinning */
+@keyframes redPandaSpin{
+  from{ transform: rotate(0deg); }
+  to{ transform: rotate(360deg); }
+}
+.redpanda-spin{ animation: redPandaSpin 4s linear infinite; }
+
+/* Blink */
+@keyframes animalBlink{
+  0%,90%,100%{ transform: scaleY(1); }
+  94%{ transform: scaleY(0.08); }
+}
+.blink-eye{ animation: animalBlink 3.5s ease-in-out infinite; transform-origin:center; }
+.blink-eye2{ animation: animalBlink 3.5s ease-in-out 1.7s infinite; transform-origin:center; }
+
+/* Tail wag */
+.tail-wag{ animation: tailWag 0.5s ease-in-out infinite; transform-origin: top center; }
+
+/* Paw wave */
+@keyframes pawWave{
+  0%,100%{ transform: rotate(0deg); }
+  50%{ transform: rotate(-40deg); }
+}
+.paw-wave{ animation: pawWave 1.4s ease-in-out infinite; transform-origin: bottom center; }
+
+/* Ear twitch */
+@keyframes earTwitch{
+  0%,85%,100%{ transform: rotate(0deg); }
+  90%{ transform: rotate(-12deg); }
+  95%{ transform: rotate(8deg); }
+}
+.ear-twitch{ animation: earTwitch 4s ease-in-out infinite; transform-origin: bottom center; }
+
+/* Floating hearts from animals */
+@keyframes heartPop{
+  0%{ transform: translateY(0) scale(0); opacity:0; }
+  20%{ opacity:1; transform: translateY(-10px) scale(1.1); }
+  100%{ transform: translateY(-50px) scale(0.8); opacity:0; }
+}
+.heart-pop{ animation: heartPop 2s ease-out infinite; }
+
+/* ================================================================
+   GATE — page 1 + password screen
+================================================================ */
+#gate{
+  position:fixed; inset:0; z-index:200;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.gate-panel{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding: 40px 24px;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+.gate-panel.is-hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+
+#landing .infinity-mark{ width:120px; height:120px; margin: 0 auto 28px; position:relative; }
+#landing .infinity-mark svg{ width:100%; height:100%; filter: drop-shadow(0 0 18px rgba(52,214,255,0.7)); }
+#landing .eyebrow{ margin-bottom:14px; }
+#landing h1{ font-family: var(--font-display); font-size: clamp(1.9rem, 6vw, 3.6rem); font-weight:700; letter-spacing:1px; color: var(--c-white); max-width: 820px; }
+#landing h1 .accent{ color: var(--c-blue); }
+
+#countdown-wrap{ margin: 38px 0 30px; }
+#countdown{ display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+.count-box{ width:84px; padding:14px 0; border-radius:16px; background: var(--glass-bg); border:1px solid var(--glass-border); backdrop-filter: blur(14px); }
+.count-box .num{ font-family: var(--font-tech); font-size:1.8rem; font-weight:700; color: var(--c-blue); text-shadow: 0 0 16px rgba(52,214,255,0.7); }
+.count-box .label{ font-size:0.62rem; letter-spacing:2px; text-transform:uppercase; color: var(--c-dim); margin-top:4px; }
+
+#birthday-message{
+  display:none; font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 4rem); font-weight:800; color: var(--c-white);
+  margin: 30px 0; text-shadow: 0 0 20px rgba(165,101,255,0.8), 0 0 50px rgba(52,214,255,0.5);
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{ text-shadow: 0 0 20px rgba(165,101,255,0.7), 0 0 50px rgba(52,214,255,0.4); }
+  50%{ text-shadow: 0 0 36px rgba(165,101,255,1), 0 0 80px rgba(52,214,255,0.7); }
+}
+
+#password-screen{ max-width: 480px; }
+#password-screen .card{ padding: 48px 40px; text-align:center; }
+#password-screen h2{ font-family: var(--font-display); font-size: clamp(1.3rem, 4vw, 1.8rem); margin-bottom: 10px; }
+#password-screen p.sub{ color: var(--c-dim); font-size:0.85rem; margin-bottom: 28px; }
+
+.password-input-row{ display:flex; gap:12px; justify-content:center; margin-bottom: 18px; flex-wrap:wrap; }
+#password-input{
+  width: 200px; padding: 14px 18px; text-align:center;
+  font-family: var(--font-tech); font-size:1.1rem; letter-spacing:4px;
+  color: var(--c-white); background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border); border-radius: 14px;
+  outline:none; transition: border-color .3s, box-shadow .3s;
+}
+#password-input:focus{ border-color: var(--c-blue); box-shadow: 0 0 18px rgba(52,214,255,0.35); }
+
+#password-error{ height: 22px; color:#ff6b8b; font-family: var(--font-tech); font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; opacity:0; }
+.shake{ animation: shake .5s ease; }
+@keyframes shake{
+  0%,100%{ transform: translateX(0); } 20%{ transform: translateX(-10px); }
+  40%{ transform: translateX(10px); } 60%{ transform: translateX(-8px); } 80%{ transform: translateX(8px); }
+}
+
+.back-to-landing{ margin-top:22px; font-size:0.78rem; color: var(--c-dim); }
+.back-to-landing:hover{ color: var(--c-blue); }
+
+/* ================================================================
+   MAIN CONTENT WRAPPER
+================================================================ */
+#main-content{ position:relative; z-index:10; opacity:0; }
+#main-content.unlocked{ opacity:1; }
+
+.section{
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding: 90px 24px; position:relative; overflow:hidden;
+}
+.section-heading{ font-family: var(--font-display); font-size: clamp(1.7rem, 5vw, 3rem); text-align:center; font-weight:700; max-width: 880px; margin-bottom: 18px; }
+.section-sub{ font-size:0.95rem; color: var(--c-dim); text-align:center; max-width:560px; margin-bottom: 40px; line-height:1.7; }
+
+/* ---------------- PAGE 2 ---------------- */
+#page2 .p2-inner{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:26px; max-width: 760px; }
+#p2-text-swap{ min-height: 130px; display:flex; align-items:center; justify-content:center; }
+#p2-text-swap h2{ font-family: var(--font-display); font-size: clamp(1.5rem, 4.6vw, 2.6rem); font-weight:700; }
+
+.panda-row{ display:flex; align-items:center; gap:28px; flex-wrap:wrap; justify-content:center; margin-top: 10px; }
+.panda{ width:130px; height:130px; }
+.panda .eye{ transform-origin:center; animation: blink 4.2s ease-in-out infinite; }
+.panda .arm-right{ transform-origin: 92px 96px; animation: wave 1.8s ease-in-out infinite; }
+.panda .body-idle{ animation: idleBob 3.4s ease-in-out infinite; transform-origin:center; }
+@keyframes blink{ 0%,92%,100%{ transform: scaleY(1); } 95%{ transform: scaleY(0.1); } }
+@keyframes wave{ 0%,100%{ transform: rotate(0deg); } 50%{ transform: rotate(-35deg); } }
+@keyframes idleBob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-5px); } }
+
+/* ---------------- PAGE 3 — gallery ---------------- */
+.gallery-grid{
+  display:grid; grid-template-columns: repeat(5, 1fr);
+  gap: 18px; max-width: 1100px; width:100%; margin-bottom: 36px;
+}
+@media (max-width: 900px){ .gallery-grid{ grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 560px){ .gallery-grid{ grid-template-columns: repeat(2,1fr); } }
+
+.gallery-card{
+  position:relative; aspect-ratio: 3/4;
+  border-radius:16px; overflow:hidden;
+  border:1px solid var(--glass-border); cursor:pointer; background:#0c0c14;
+}
+.gallery-card img{
+  width:100%; height:100%; object-fit:cover;
+  filter: blur(10px) brightness(0.45) saturate(1.1);
+  transform: scale(1.12); transition: filter .4s, transform .4s;
+}
+.gallery-card:hover img{ filter: blur(6px) brightness(0.6); transform: scale(1.18); }
+.gallery-cover-text{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  text-align:center; padding: 14px; font-size:0.82rem; font-weight:600; color: var(--c-white);
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(5,5,10,0.55));
+}
+.gallery-card::after{
+  content:''; position:absolute; inset:0; border:1px solid transparent;
+  border-radius:16px; transition: border-color .3s, box-shadow .3s;
+}
+.gallery-card:hover::after{ border-color: rgba(52,214,255,0.5); box-shadow: 0 0 24px rgba(52,214,255,0.25) inset; }
+
+/* ---------------- PAGE 4 — videos ---------------- */
+.video-grid{
+  display:grid; grid-template-columns: repeat(5, 1fr);
+  gap: 18px; max-width: 1100px; width:100%; margin-bottom: 36px;
+}
+@media (max-width: 900px){ .video-grid{ grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 560px){ .video-grid{ grid-template-columns: repeat(2,1fr); } }
+
+.video-card{
+  position:relative; aspect-ratio: 3/4; border-radius:16px; overflow:hidden;
+  border:1px solid var(--glass-border); cursor:pointer;
+  background: radial-gradient(circle at 50% 40%, #14223a, #0a0a12 70%);
+  display:flex; align-items:center; justify-content:center;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.video-card:hover{ transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 36px rgba(165,101,255,0.3); }
+.video-card .play-glyph{
+  width:46px; height:46px; border-radius:50%;
+  border:1px solid rgba(234,246,255,0.5);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 0 22px rgba(52,214,255,0.35); transition: transform .3s, box-shadow .3s;
+}
+.video-card .play-glyph::before{
+  content:''; width:0; height:0; border-style:solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent var(--c-white);
+  margin-left:3px;
+}
+.video-card:hover .play-glyph{ transform: scale(1.12); box-shadow: 0 0 32px rgba(165,101,255,0.55); }
+.video-card .vlabel{ position:absolute; bottom:10px; left:0; right:0; text-align:center; font-size:0.68rem; letter-spacing:2px; color: var(--c-dim); text-transform:uppercase; }
+
+/* ---------------- LETTER GATE (Page 5 password) ---------------- */
+#letter-gate{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:60vh; width:100%; max-width:480px; margin:0 auto;
+}
+#letter-gate .card{ padding:48px 40px; text-align:center; width:100%; }
+#letter-gate h3{ font-family: var(--font-display); font-size:clamp(1.2rem,3.5vw,1.7rem); margin-bottom:10px; }
+#letter-gate p.sub{ color:var(--c-dim); font-size:0.85rem; margin-bottom:28px; }
+#letter-password-input{
+  width:200px; padding:14px 18px; text-align:center;
+  font-family:var(--font-tech); font-size:1.1rem; letter-spacing:4px;
+  color:var(--c-white); background:rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border); border-radius:14px;
+  outline:none; transition:border-color .3s, box-shadow .3s;
+}
+#letter-password-input:focus{ border-color:var(--c-blue); box-shadow:0 0 18px rgba(52,214,255,0.35); }
+#letter-password-error{ height:22px; color:#ff6b8b; font-family:var(--font-tech); font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; opacity:0; margin-top:10px; }
+#letter-content{ display:none; }
+
+/* ---------------- PAGE 5 — final message ---------------- */
+#page5{ overflow:hidden; }
+.final-card{ max-width: 760px; width:100%; padding: 52px 44px; position:relative; z-index:2; }
+.final-card p{ font-size:0.97rem; line-height:1.95; color: rgba(234,246,255,0.88); margin-bottom:18px; }
+.final-card p:first-child::first-letter{
+  font-family: var(--font-display); font-size:2.6rem; color: var(--c-blue);
+  float:left; line-height:1; margin-right:10px; text-shadow: 0 0 18px rgba(52,214,255,0.7);
+}
+.final-signoff{ text-align:right; font-family: var(--font-display); font-style:italic; font-size:1.05rem; color: var(--c-purple); margin-top:24px; }
+
+/* ---------------- FINAL ENDING ---------------- */
+#final-ending{ background: radial-gradient(circle at 50% 50%, #0c1424 0%, #030304 70%); }
+#final-ending h2{
+  font-family: var(--font-display); font-size: clamp(2rem, 8vw, 4.6rem);
+  font-weight:800; text-align:center; letter-spacing:1px; color: var(--c-white);
+  text-shadow: 0 0 30px rgba(52,214,255,0.85), 0 0 70px rgba(165,101,255,0.65);
+  animation: pulseGlow 2.6s ease-in-out infinite;
+}
+#final-ending .eyebrow{ margin-bottom:22px; }
+
+/* ---------------- MODALS ---------------- */
+.modal-backdrop{
+  position:fixed; inset:0; z-index:500;
+  background: rgba(3,3,5,0.86); backdrop-filter: blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transition: opacity .35s ease, visibility .35s ease; padding: 24px;
+}
+.modal-backdrop.open{ opacity:1; visibility:visible; }
+.modal-box{
+  position:relative; max-width: 720px; width:100%;
+  border-radius:20px; overflow:hidden; transform: scale(0.82); transition: transform .35s ease;
+}
+.modal-backdrop.open .modal-box{ transform: scale(1); }
+.modal-box img, .modal-box video{ width:100%; max-height:78vh; object-fit:contain; background:#000; display:block; }
+.modal-close{
+  position:absolute; top:12px; right:12px; width:38px; height:38px;
+  border-radius:50%; background: rgba(10,10,15,0.65); border:1px solid var(--glass-border);
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem; z-index:5;
+  transition: background .3s, transform .3s;
+}
+.modal-close:hover{ background: rgba(165,101,255,0.35); transform: rotate(90deg); }
+.video-mute-hint{ position:absolute; bottom:10px; left:0; right:0; text-align:center; font-size:0.7rem; color: var(--c-dim); letter-spacing:1px; }
+
+.scroll-hint{
+  margin-top: 36px; font-size: 0.7rem; letter-spacing:3px; text-transform:uppercase;
+  color: var(--c-dim); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0.7;
+}
+.scroll-hint .chevron{
+  width:10px; height:10px;
+  border-right:1.5px solid var(--c-blue); border-bottom:1.5px solid var(--c-blue);
+  transform: rotate(45deg); animation: chevronBounce 1.8s ease-in-out infinite;
+}
+@keyframes chevronBounce{ 0%,100%{ transform: rotate(45deg) translate(0,0); } 50%{ transform: rotate(45deg) translate(4px,4px); } }
+
+footer.site-footer{ text-align:center; padding: 30px; font-size:0.72rem; color: var(--c-dim); letter-spacing:1px; }
+
+@media (max-width: 600px){
+  .final-card{ padding: 36px 24px; }
+  #letter-gate .card{ padding:36px 20px; }
+  .count-box{ width:68px; padding:10px 0; }
+  .count-box .num{ font-size:1.4rem; }
+  .animal-wrap{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============== GLOBAL BACKGROUND ============== -->
+<canvas id="bg-canvas"></canvas>
+<div class="bg-glow blue"></div>
+<div class="bg-glow purple"></div>
+<div class="grain-overlay"></div>
+<div id="cursor-glow"></div>
+<div id="lightning-flash"></div>
+
+<!-- ============== LOADING SCREEN ============== -->
+<div id="loading-screen">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Entering <span>Infinity</span> Domain…</div>
+</div>
+
+<!-- ============== GATE: PAGE 1 + PASSWORD ============== -->
+<div id="gate">
+
+  <!-- ---- PAGE 1: LANDING ---- -->
+  <section id="landing" class="gate-panel">
+    <div class="energy-ring spin-slow" style="width:480px;height:480px;left:50%;top:46%;transform:translate(-50%,-50%);"></div>
+    <div class="energy-ring spin-rev" style="width:600px;height:600px;left:50%;top:46%;transform:translate(-50%,-50%);"></div>
+
+    <div class="infinity-mark">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M25 50 C25 35, 45 35, 50 50 C55 65, 75 65, 75 50 C75 35, 55 35, 50 50 C45 65, 25 65, 25 50 Z"
+              stroke="#34d6ff" stroke-width="2.4"/>
+        <circle cx="50" cy="50" r="3" fill="#a565ff"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow">A Domain Expansion Reserved For You</div>
+    <h1>It's almost time for <span class="accent">Luna's</span> Birthday</h1>
+
+    <div id="countdown-wrap">
+      <div id="countdown">
+        <div class="count-box"><div class="num" id="cd-days">00</div><div class="label">Days</div></div>
+        <div class="count-box"><div class="num" id="cd-hours">00</div><div class="label">Hours</div></div>
+        <div class="count-box"><div class="num" id="cd-mins">00</div><div class="label">Minutes</div></div>
+        <div class="count-box"><div class="num" id="cd-secs">00</div><div class="label">Seconds</div></div>
+      </div>
+      <div id="birthday-message">HAPPY BIRTHDAY LUNA ❤️</div>
+    </div>
+
+    <button class="btn" id="enter-btn">Enter The Infinity</button>
+  </section>
+
+  <!-- ---- PASSWORD SCREEN ---- -->
+  <section id="password-screen" class="gate-panel is-hidden">
+    <div class="glass card">
+      <h2>Only Special People Can Enter</h2>
+      <p class="sub">Speak the number only she would know.</p>
+      <div class="password-input-row">
+        <input type="password" id="password-input" maxlength="6" inputmode="numeric" placeholder="• • •" />
+        <button class="btn" id="password-submit">Unlock</button>
+      </div>
+      <div id="password-error">Try Again</div>
+      <button class="back-to-landing" id="back-to-landing-btn">← back</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============== MAIN SCROLLABLE CONTENT ============== -->
+<div id="main-content">
+
+  <!-- ---------------- PAGE 2 ---------------- -->
+  <section class="section" id="page2">
+    <div class="energy-ring spin-slow" style="width:420px;height:420px;right:-120px;top:10%;"></div>
+
+    <!-- CAT — waving, bottom left -->
+    <div class="animal-wrap cat-float" style="bottom:30px;left:40px;">
+      <svg width="90" height="110" viewBox="0 0 90 110" fill="none">
+        <!-- Body -->
+        <ellipse cx="45" cy="78" rx="26" ry="22" fill="#F4A261"/>
+        <!-- Tummy -->
+        <ellipse cx="45" cy="82" rx="16" ry="14" fill="#FFDDD2"/>
+        <!-- Head -->
+        <ellipse cx="45" cy="46" rx="28" ry="26" fill="#F4A261"/>
+        <!-- Ears -->
+        <polygon points="20,24 12,4 30,18" fill="#F4A261"/>
+        <polygon points="70,24 78,4 60,18" fill="#F4A261"/>
+        <polygon points="22,22 16,8 28,18" fill="#FF9A9A" opacity="0.7"/>
+        <polygon points="68,22 74,8 62,18" fill="#FF9A9A" opacity="0.7"/>
+        <!-- Eyes -->
+        <g class="blink-eye">
+          <ellipse cx="33" cy="44" rx="7" ry="8" fill="#1a1a1a"/>
+          <circle cx="35" cy="42" r="2.5" fill="white"/>
+          <ellipse cx="33" cy="44" rx="3" ry="8" fill="#1a1a1a"/>
+        </g>
+        <g class="blink-eye2">
+          <ellipse cx="57" cy="44" rx="7" ry="8" fill="#1a1a1a"/>
+          <circle cx="59" cy="42" r="2.5" fill="white"/>
+          <ellipse cx="57" cy="44" rx="3" ry="8" fill="#1a1a1a"/>
+        </g>
+        <!-- Nose -->
+        <ellipse cx="45" cy="54" rx="4" ry="3" fill="#FF9A9A"/>
+        <!-- Mouth -->
+        <path d="M40 58 Q45 62 50 58" stroke="#8B5E3C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <line x1="10" y1="52" x2="35" y2="55" stroke="#8B5E3C" stroke-width="1" opacity="0.5"/>
+        <line x1="10" y1="57" x2="35" y2="57" stroke="#8B5E3C" stroke-width="1" opacity="0.5"/>
+        <line x1="55" y1="55" x2="80" y2="52" stroke="#8B5E3C" stroke-width="1" opacity="0.5"/>
+        <line x1="55" y1="57" x2="80" y2="57" stroke="#8B5E3C" stroke-width="1" opacity="0.5"/>
+        <!-- Blush -->
+        <ellipse cx="24" cy="54" rx="7" ry="4" fill="#FF8A80" opacity="0.45"/>
+        <ellipse cx="66" cy="54" rx="7" ry="4" fill="#FF8A80" opacity="0.45"/>
+        <!-- Left arm normal, right arm waving -->
+        <ellipse cx="20" cy="88" rx="8" ry="14" fill="#F4A261"/>
+        <g class="paw-wave" style="transform-origin:74px 72px">
+          <ellipse cx="74" cy="82" rx="8" ry="14" fill="#F4A261" transform="rotate(-20 74 82)"/>
+          <ellipse cx="72" cy="68" rx="7" ry="6" fill="#F4A261"/>
+        </g>
+        <!-- Legs -->
+        <ellipse cx="33" cy="100" rx="9" ry="11" fill="#F4A261"/>
+        <ellipse cx="57" cy="100" rx="9" ry="11" fill="#F4A261"/>
+        <!-- Tail -->
+        <path d="M65 88 Q80 80 78 68 Q76 56 84 52" stroke="#F4A261" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- Floating heart -->
+        <text x="68" y="22" font-size="14" fill="#FF69B4" class="heart-pop" style="animation-delay:0.5s">💕</text>
+      </svg>
+    </div>
+
+    <div class="p2-inner reveal">
+      <div class="eyebrow">Page Two · A Little Confusion</div>
+      <div id="p2-text-swap">
+        <h2 id="p2-heading">It's 22 June, It Means My Birthday</h2>
+      </div>
+
+      <button class="btn" id="correct-text-btn">Correct Text</button>
+
+      <div class="panda-row" id="panda-row" style="display:none;">
+        <button class="btn" id="aage-chale-2" style="display:none;">Aage Chale</button>
+        <svg class="panda" viewBox="0 0 140 140" fill="none">
+          <ellipse class="body-idle" cx="70" cy="78" rx="40" ry="34" fill="#f5f5f7"/>
+          <circle cx="38" cy="38" r="16" fill="#1a1a1f"/>
+          <circle cx="102" cy="38" r="16" fill="#1a1a1f"/>
+          <circle class="body-idle" cx="70" cy="55" r="34" fill="#f5f5f7"/>
+          <ellipse class="eye" cx="56" cy="52" rx="7" ry="9" fill="#1a1a1f"/>
+          <ellipse class="eye" cx="84" cy="52" rx="7" ry="9" fill="#1a1a1f"/>
+          <ellipse cx="70" cy="64" rx="6" ry="4" fill="#1a1a1f"/>
+          <path d="M62 70 Q70 76 78 70" stroke="#1a1a1f" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="40" cy="90" rx="11" ry="15" fill="#1a1a1f"/>
+          <ellipse cx="100" cy="90" rx="11" ry="15" fill="#1a1a1f"/>
+          <g class="arm-right">
+            <ellipse cx="92" cy="96" rx="9" ry="20" fill="#1a1a1f"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="btn-row" style="margin-top:30px;">
+        <button class="btn btn-ghost" id="back-2">← Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- PAGE 3 — GALLERY ---------------- -->
+  <section class="section" id="page3">
+
+    <!-- HAMSTER running across the bottom -->
+    <div class="animal-wrap hamster-run" style="position:absolute;bottom:30px;">
+      <svg width="80" height="70" viewBox="0 0 80 70" fill="none">
+        <!-- Body round chubby -->
+        <ellipse cx="40" cy="45" rx="30" ry="22" fill="#DEB887"/>
+        <!-- Tummy -->
+        <ellipse cx="40" cy="50" rx="18" ry="14" fill="#F5DEB3"/>
+        <!-- Head -->
+        <ellipse cx="40" cy="24" rx="24" ry="20" fill="#DEB887"/>
+        <!-- Chubby cheek pouches -->
+        <ellipse cx="16" cy="28" rx="10" ry="8" fill="#DEB887"/>
+        <ellipse cx="64" cy="28" rx="10" ry="8" fill="#DEB887"/>
+        <!-- Ears -->
+        <circle cx="22" cy="10" r="8" fill="#DEB887"/>
+        <circle cx="22" cy="10" r="5" fill="#FF9A9A" opacity="0.6"/>
+        <circle cx="58" cy="10" r="8" fill="#DEB887"/>
+        <circle cx="58" cy="10" r="5" fill="#FF9A9A" opacity="0.6"/>
+        <!-- Eyes -->
+        <circle cx="30" cy="22" r="5" fill="#1a1a1a"/>
+        <circle cx="50" cy="22" r="5" fill="#1a1a1a"/>
+        <circle cx="31" cy="21" r="2" fill="white"/>
+        <circle cx="51" cy="21" r="2" fill="white"/>
+        <!-- Nose -->
+        <ellipse cx="40" cy="30" rx="3.5" ry="2.5" fill="#FF9A9A"/>
+        <!-- Smile -->
+        <path d="M34 34 Q40 39 46 34" stroke="#8B5E3C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Blush -->
+        <ellipse cx="20" cy="30" rx="7" ry="4" fill="#FF8A80" opacity="0.5"/>
+        <ellipse cx="60" cy="30" rx="7" ry="4" fill="#FF8A80" opacity="0.5"/>
+        <!-- Little arms -->
+        <ellipse cx="14" cy="52" rx="7" ry="5" fill="#DEB887" transform="rotate(-20 14 52)"/>
+        <ellipse cx="66" cy="52" rx="7" ry="5" fill="#DEB887" transform="rotate(20 66 52)"/>
+        <!-- Little legs running -->
+        <ellipse cx="28" cy="64" rx="8" ry="6" fill="#DEB887" transform="rotate(-10 28 64)"/>
+        <ellipse cx="52" cy="64" rx="8" ry="6" fill="#DEB887" transform="rotate(10 52 64)"/>
+        <!-- Speed lines -->
+        <line x1="-5" y1="40" x2="-18" y2="40" stroke="#34d6ff" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+        <line x1="-5" y1="48" x2="-20" y2="48" stroke="#a565ff" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+        <line x1="-5" y1="56" x2="-15" y2="56" stroke="#34d6ff" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow reveal">Page Three · The Investigation</div>
+    <h2 class="section-heading reveal">Aaj Kiska Birthday Hai? Chalo Dekhte Hain 👀</h2>
+
+    <div class="gallery-grid reveal" id="gallery-grid"></div>
+
+    <p class="section-sub reveal">Photos Bahut Dekh Li... Ab Kuch Aur Dekhte Hain</p>
+
+    <div class="btn-row reveal">
+      <button class="btn btn-ghost" id="back-3">← Back</button>
+      <button class="btn" id="aage-chale-3">Aage Chale</button>
+    </div>
+  </section>
+
+  <!-- ---------------- PAGE 4 — VIDEOS ---------------- -->
+  <section class="section" id="page4">
+
+    <!-- DOG — top right, bouncing with wagging tail -->
+    <div class="animal-wrap dog-bounce" style="position:absolute;top:60px;right:30px;">
+      <svg width="90" height="115" viewBox="0 0 90 115" fill="none">
+        <!-- Tail (wagging) -->
+        <g class="tail-wag" style="transform-origin:62px 65px">
+          <path d="M62 65 Q78 55 82 42" stroke="#C8860A" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="83" cy="40" r="6" fill="#C8860A"/>
+        </g>
+        <!-- Body -->
+        <ellipse cx="45" cy="75" rx="28" ry="24" fill="#DAA520"/>
+        <!-- Tummy -->
+        <ellipse cx="45" cy="80" rx="17" ry="15" fill="#F5DEB3"/>
+        <!-- Head -->
+        <ellipse cx="45" cy="44" rx="27" ry="25" fill="#DAA520"/>
+        <!-- Floppy ears -->
+        <ellipse cx="19" cy="46" rx="10" ry="18" fill="#C8860A"/>
+        <ellipse cx="71" cy="46" rx="10" ry="18" fill="#C8860A"/>
+        <!-- Eyes -->
+        <g class="blink-eye">
+          <ellipse cx="33" cy="40" rx="7" ry="7" fill="#1a1a1a"/>
+          <circle cx="35" cy="38" r="2.5" fill="white"/>
+        </g>
+        <g class="blink-eye2">
+          <ellipse cx="57" cy="40" rx="7" ry="7" fill="#1a1a1a"/>
+          <circle cx="59" cy="38" r="2.5" fill="white"/>
+        </g>
+        <!-- Big nose -->
+        <ellipse cx="45" cy="53" rx="7" ry="5.5" fill="#1a1a1a"/>
+        <ellipse cx="43" cy="51" rx="2.5" ry="2" fill="#333" opacity="0.5"/>
+        <!-- Happy mouth -->
+        <path d="M35 60 Q45 68 55 60" stroke="#8B5E3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Tongue out happy -->
+        <ellipse cx="45" cy="66" rx="6" ry="5" fill="#FF6B6B"/>
+        <!-- Blush -->
+        <ellipse cx="22" cy="52" rx="7" ry="4" fill="#FF8A80" opacity="0.4"/>
+        <ellipse cx="68" cy="52" rx="7" ry="4" fill="#FF8A80" opacity="0.4"/>
+        <!-- Arms -->
+        <ellipse cx="18" cy="84" rx="9" ry="13" fill="#DAA520"/>
+        <ellipse cx="72" cy="84" rx="9" ry="13" fill="#DAA520"/>
+        <!-- Legs -->
+        <ellipse cx="33" cy="99" rx="10" ry="12" fill="#DAA520"/>
+        <ellipse cx="57" cy="99" rx="10" ry="12" fill="#DAA520"/>
+        <!-- Paws -->
+        <ellipse cx="33" cy="110" rx="9" ry="5" fill="#C8860A"/>
+        <ellipse cx="57" cy="110" rx="9" ry="5" fill="#C8860A"/>
+        <!-- Heart -->
+        <text x="58" y="18" font-size="12" fill="#FF69B4" class="heart-pop" style="animation-delay:1s">❤️</text>
+      </svg>
+    </div>
+
+    <div class="eyebrow reveal">Page Four · Moving Memories</div>
+    <h2 class="section-heading reveal">Ab Videos Ka Time Hai 🎥</h2>
+
+    <div class="video-grid reveal" id="video-grid"></div>
+
+    <div class="btn-row reveal">
+      <button class="btn btn-ghost" id="back-4">← Back</button>
+      <button class="btn" id="next-page-4">Next Page</button>
+    </div>
+  </section>
+
+  <!-- ---------------- PAGE 5 — FINAL MESSAGE (Letter-Gated) ---------------- -->
+  <section class="section" id="page5">
+
+    <!-- RACCOON — peeking from bottom right -->
+    <div class="animal-wrap raccoon-peek" style="position:absolute;bottom:0;right:60px;overflow:hidden;">
+      <svg width="85" height="100" viewBox="0 0 85 100" fill="none">
+        <!-- Body -->
+        <ellipse cx="42" cy="78" rx="23" ry="20" fill="#808080"/>
+        <!-- Striped bushy tail -->
+        <path d="M60 82 Q78 72 76 58 Q74 44 80 38" stroke="#808080" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M60 82 Q78 72 76 58 Q74 44 80 38" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 6"/>
+        <!-- Tummy -->
+        <ellipse cx="42" cy="82" rx="14" ry="12" fill="#C0C0C0"/>
+        <!-- Head -->
+        <ellipse cx="42" cy="44" rx="26" ry="24" fill="#808080"/>
+        <!-- Face mask (dark raccoon markings) -->
+        <ellipse cx="30" cy="42" rx="10" ry="9" fill="#1a1a1a" opacity="0.7"/>
+        <ellipse cx="54" cy="42" rx="10" ry="9" fill="#1a1a1a" opacity="0.7"/>
+        <!-- Light muzzle -->
+        <ellipse cx="42" cy="52" rx="12" ry="9" fill="#C0C0C0"/>
+        <!-- Ears -->
+        <circle cx="20" cy="24" r="10" fill="#808080"/>
+        <circle cx="20" cy="24" r="6" fill="#1a1a1a" opacity="0.5"/>
+        <circle cx="64" cy="24" r="10" fill="#808080"/>
+        <circle cx="64" cy="24" r="6" fill="#1a1a1a" opacity="0.5"/>
+        <!-- Eyes -->
+        <g class="blink-eye">
+          <ellipse cx="30" cy="41" rx="6" ry="6" fill="white"/>
+          <circle cx="31" cy="42" r="3.5" fill="#1a1a1a"/>
+          <circle cx="32" cy="41" r="1.2" fill="white"/>
+        </g>
+        <g class="blink-eye2">
+          <ellipse cx="54" cy="41" rx="6" ry="6" fill="white"/>
+          <circle cx="55" cy="42" r="3.5" fill="#1a1a1a"/>
+          <circle cx="56" cy="41" r="1.2" fill="white"/>
+        </g>
+        <!-- Nose -->
+        <ellipse cx="42" cy="50" rx="5" ry="3.5" fill="#1a1a1a"/>
+        <!-- Little smile -->
+        <path d="M34 56 Q42 62 50 56" stroke="#808080" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Blush -->
+        <ellipse cx="18" cy="52" rx="6" ry="3.5" fill="#FF8A80" opacity="0.45"/>
+        <ellipse cx="66" cy="52" rx="6" ry="3.5" fill="#FF8A80" opacity="0.45"/>
+        <!-- Arms -->
+        <ellipse cx="18" cy="72" rx="8" ry="12" fill="#808080"/>
+        <ellipse cx="66" cy="72" rx="8" ry="12" fill="#808080"/>
+        <!-- Stripey rings on arms -->
+        <ellipse cx="18" cy="70" rx="8" ry="3" fill="#1a1a1a" opacity="0.35"/>
+        <ellipse cx="66" cy="70" rx="8" ry="3" fill="#1a1a1a" opacity="0.35"/>
+        <!-- Heart -->
+        <text x="60" y="18" font-size="14" fill="#FF69B4" class="heart-pop" style="animation-delay:0.8s">🩷</text>
+      </svg>
+    </div>
+
+    <div class="eyebrow reveal">Page Five · From The Heart</div>
+    <h2 class="section-heading reveal">Final Message For Birthday Girl 🩷</h2>
+
+    <!-- LETTER GATE: must enter password 'anu' to read the letter -->
+    <div id="letter-gate" class="reveal">
+      <div class="glass card">
+        <h3>This Letter Is Just For You 💌</h3>
+        <p class="sub">Enter the secret word to unlock the message written with all my heart.</p>
+        <div class="password-input-row">
+          <input type="password" id="letter-password-input" maxlength="10" placeholder="• • •" autocomplete="off"/>
+          <button class="btn" id="letter-password-submit">Open</button>
+        </div>
+        <div id="letter-password-error">Wrong word, try again</div>
+      </div>
+    </div>
+
+    <!-- Letter content (hidden until password entered) -->
+    <div id="letter-content">
+      <div class="glass final-card reveal">
+  <p>Dear Luna,</p>
+
+  <p>Happy Birthday to you...</p>
+
+  <p>Nahi nahi...</p>
+
+  <p>Happy Happy Happy Birthday to you 💋😋</p>
+
+  <p>Happy Birthday to the MOST IMPORTANT person in my life. Jiske bina main rehna hi bhool gaya hoon 😂. Rehna? Nahi... shayad "jeena" zyada better word rahega. Kyuki subah se raat tak toh main aapke saath hi rehta hoon, aur jo thoda bahut time raat se subah ke beech bachta hai usme main so jata hoon, warna usme bhi aapke saath hi rehta 😂❤️</p>
+
+  <p>Mujhe pata hai main bahut galtiyan karta hoon, kabhi kabhi bewakoofon wali bhi. Main hamesha try karta hoon ki sab sahi rahe, kuch gadbad na ho, lekin phir bhi ho hi jaati hai. Aur phir woh bada sa gussa aapki chhoti si naak pe aa jaata hai 🥰. It's okay... ab Anu chahiye toh yeh sab toh jhelna padega. Waise bhi mujhe jhelna pasand hai 😋❤️</p>
+
+  <p>Thoda piche chalte hain...</p>
+
+  <p>11th ke first day se lekar aaj tak ka safar... kya hi sexy tha yaar. Sab dekha humne. Mile, bichhde, phir wapas mile. Puri filmy story ban gayi. Sach bolun toh itni crazy life mujhe aapki wajah se mili ki jeene ka maza hi aa gaya.</p>
+
+  <p>Aapne mujhe insaan banaya hai. Aadmi toh pehle bhi tha main, par insaan aapne banaya. Uske liye main aapka hamesha shukraguzaar rahunga. Aap bilkul keh sakti ho ki "I'm the man made by you." Aur is baat se main kabhi disagree nahi kar sakta ❤️</p>
+
+  <p>Aur haan... woh 11th ka first day yaad hai na? 😂</p>
+
+  <p>Itna shaant Adi aapke aage baitha tha. Allah ka shukriya ki aapne mujhse mera naam puch liya, warna main toh muh bhi nahi kholta. Aukaat se bahar ki ladki ke saamne bolne ki himmat kaha thi meri 😂</p>
+
+  <p>Krish ki toh jal gayi thi us din 😂</p>
+
+  <p>Phir Roshan wagaira aaye aur mera competition badh gaya, lekin main jeet gaya 😋. Kyuki Anu meri best friend bani, kisi aur ki nahi 😌🩷</p>
+
+  <p>Chhodo yeh sab...</p>
+
+  <p>Bas itna kehna hai ki main khud ko better bana raha hoon. Dheere dheere change ho raha hoon. Koshish kar raha hoon ki aap deserve karti ho waise insaan ban sakun. Thodi progress toh dikh hi rahi hogi 😋</p>
+
+  <p>Aur haan...</p>
+
+  <p>I'm sorry.</p>
+
+  <p>Un sab cheezon ke liye jo maine bigaadi hain, jo bigaad chuka hoon, ya jo na chahte hue aage kabhi bigad jaayengi 🥀</p>
+
+  <p>Aapko toh pata hai na... main jaan bujh kar kabhi kuch kharab nahi karta. Bas kabhi kabhi apni baat sahi se samjha nahi paata.</p>
+
+  <p>Lekin ek baat ka promise hai...</p>
+
+  <p>Main hamesha aapko support karunga.</p>
+
+  <p>Mujhe woh saare incidents yaad hain jab jab aap mere liye stand liye ho. Aur sach mein, uske liye meri respect aur pyaar dono aur badh jaate hain 😭💗</p>
+
+  <p>Aur kisses toh aapko bahut saari 💋💋💋</p>
+
+  <p>Edubell ki memories yaad hain?</p>
+
+  <p>Pura tuition ek taraf aur hum dono ek taraf 😂</p>
+
+  <p>Teachers bhi hum dono ke side hi rehte the hamesha.</p>
+
+  <p>Aur Anu toh sabki favourite thi hi... topper jo thi 🌚🩷</p>
+
+  <p>Aur woh raat ko park jaana...</p>
+
+  <p>Bhai kya hi maza aata tha.</p>
+
+  <p>Main aksar ghar se frustrated hoke aata tha, lekin aapke paas aate hi sab theek lagne lagta tha. Sirf aapki presence hi kaafi thi mujhe normal karne ke liye.</p>
+
+  <p>Phir dheere dheere hum bahar jaana shuru hue.</p>
+
+  <p>Aur momos...</p>
+
+  <p>Bhai itne momos toh main pehle kabhi nahi khata tha 😂</p>
+
+  <p>Lekin jab se hum saath jaana shuru hue, lagbhag daily hi momos khane lag gaye.</p>
+
+  <p>Kya din the yaar...</p>
+
+  <p>Aur sach kahun?</p>
+
+  <p>Jaise jaise waqt guzarta gaya, aap aur bhi zyada pyari lagne lagi.</p>
+
+  <p>Aaj bhi lagta hai ki har din aap pehle se zyada khoobsurat ho jaati ho 😋🩷</p>
+
+  <p>Purani baatein yaad karke bahut achha lagta hai.</p>
+
+  <p>Aur ek baar phir...</p>
+
+  <p>I'm sorry un sab harkaton ke liye jo maine ki.</p>
+
+  <p>Lekin trust me...</p>
+
+  <p>I love you Anu.</p>
+
+  <p>Sabse zyada. 🩷</p>
+
+  <p>Aur yeh kabhi nahi badlega.</p>
+
+  <p>Main hamesha aapse pyaar karunga. Yeh promise hai.</p>
+
+  <p>Toh chaliye...</p>
+
+  <p>Ab aapka birthday officially start karte hain 😋💗</p>
+
+  <p>Main dil se hope karta hoon ki aaj ka din aapko hamesha yaad rahe.</p>
+
+  <p>Hum apni taraf se poori koshish karenge ki yeh din special bane.</p>
+
+  <p>Once again...</p>
+
+  <p>Happy Birthday Anu 💋💗</p>
+
+  <p>Let's start your day...</p>
+
+  <p>Only your day 🩷✨</p>
+
+  <p><em>(Agar spelling mei kahi galti ho gyi ho toh maaf kar dena 🥰... seekh raha hoon abhi.)</em></p>
+</div>
+      <div class="final-signoff reveal">— with all my heart</div>
+    </div>
+
+    <div class="btn-row reveal" style="margin-top:30px;">
+      <button class="btn btn-ghost" id="back-5">← Back</button>
+    </div>
+
+    <div class="scroll-hint reveal">
+      <span>keep scrolling</span>
+      <div class="chevron"></div>
+    </div>
+  </section>
+
+  <!-- ---------------- FINAL ENDING ---------------- -->
+  <section class="section" id="final-ending">
+    <div class="energy-ring spin-slow" style="width:520px;height:520px;left:50%;top:50%;transform:translate(-50%,-50%);"></div>
+    <div class="energy-ring spin-rev" style="width:680px;height:680px;left:50%;top:50%;transform:translate(-50%,-50%);"></div>
+
+    <!-- BUNNY — hopping center top -->
+    <div class="animal-wrap bunny-hop" style="position:absolute;top:50px;left:50%;transform:translateX(-50%);">
+      <svg width="75" height="95" viewBox="0 0 75 95" fill="none">
+        <!-- Long ears -->
+        <ellipse cx="24" cy="16" rx="7" ry="18" fill="#f0e0e8" class="ear-twitch"/>
+        <ellipse cx="24" cy="16" rx="4" ry="14" fill="#FF9A9A" opacity="0.5" class="ear-twitch"/>
+        <ellipse cx="51" cy="16" rx="7" ry="18" fill="#f0e0e8"/>
+        <ellipse cx="51" cy="16" rx="4" ry="14" fill="#FF9A9A" opacity="0.5"/>
+        <!-- Body -->
+        <ellipse cx="37" cy="68" rx="26" ry="22" fill="#f0e0e8"/>
+        <!-- Fluffy tummy -->
+        <ellipse cx="37" cy="72" rx="16" ry="14" fill="white"/>
+        <!-- Head -->
+        <ellipse cx="37" cy="42" rx="24" ry="22" fill="#f0e0e8"/>
+        <!-- Eyes -->
+        <g class="blink-eye">
+          <ellipse cx="27" cy="40" rx="6" ry="6" fill="#FF9A9A"/>
+          <circle cx="27" cy="40" r="3" fill="#1a1a1a"/>
+          <circle cx="28" cy="39" r="1.2" fill="white"/>
+        </g>
+        <g class="blink-eye2">
+          <ellipse cx="47" cy="40" rx="6" ry="6" fill="#FF9A9A"/>
+          <circle cx="47" cy="40" r="3" fill="#1a1a1a"/>
+          <circle cx="48" cy="39" r="1.2" fill="white"/>
+        </g>
+        <!-- Nose and mouth -->
+        <ellipse cx="37" cy="48" rx="4" ry="3" fill="#FF9A9A"/>
+        <path d="M31 52 Q37 57 43 52" stroke="#FF9A9A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <line x1="6" y1="48" x2="30" y2="50" stroke="#ccc" stroke-width="1" opacity="0.6"/>
+        <line x1="6" y1="53" x2="30" y2="52" stroke="#ccc" stroke-width="1" opacity="0.6"/>
+        <line x1="44" y1="50" x2="68" y2="48" stroke="#ccc" stroke-width="1" opacity="0.6"/>
+        <line x1="44" y1="52" x2="68" y2="53" stroke="#ccc" stroke-width="1" opacity="0.6"/>
+        <!-- Blush -->
+        <ellipse cx="18" cy="50" rx="7" ry="4" fill="#FF8A80" opacity="0.4"/>
+        <ellipse cx="56" cy="50" rx="7" ry="4" fill="#FF8A80" opacity="0.4"/>
+        <!-- Arms/paws -->
+        <ellipse cx="13" cy="72" rx="8" ry="12" fill="#f0e0e8"/>
+        <ellipse cx="61" cy="72" rx="8" ry="12" fill="#f0e0e8"/>
+        <!-- Feet big fluffy -->
+        <ellipse cx="25" cy="88" rx="12" ry="7" fill="#f0e0e8"/>
+        <ellipse cx="49" cy="88" rx="12" ry="7" fill="#f0e0e8"/>
+        <!-- Fluffy little tail -->
+        <circle cx="62" cy="76" r="6" fill="white"/>
+        <!-- Confetti celebration -->
+        <text x="-10" y="20" font-size="16">🎉</text>
+        <text x="62" y="20" font-size="14">✨</text>
+        <text x="55" y="60" font-size="12">🎊</text>
+        <text x="-8" y="55" font-size="12">💫</text>
+      </svg>
+    </div>
+
+    <!-- RED PANDA — bouncing left side -->
+    <div class="animal-wrap dog-bounce" style="position:absolute;left:40px;bottom:80px;">
+      <svg width="72" height="90" viewBox="0 0 72 90" fill="none">
+        <!-- Fluffy tail with rings -->
+        <path d="M55 70 Q70 60 68 48 Q66 36 72 30" stroke="#C0392B" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M55 70 Q70 60 68 48 Q66 36 72 30" stroke="#F5DEB3" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 7"/>
+        <!-- Body -->
+        <ellipse cx="36" cy="62" rx="22" ry="19" fill="#C0392B"/>
+        <!-- Tummy lighter -->
+        <ellipse cx="36" cy="66" rx="13" ry="12" fill="#F5DEB3"/>
+        <!-- Head -->
+        <ellipse cx="36" cy="36" rx="22" ry="20" fill="#C0392B"/>
+        <!-- Facial mask (lighter) -->
+        <ellipse cx="36" cy="42" rx="14" ry="10" fill="#F5DEB3"/>
+        <!-- Ears with inner tufts -->
+        <circle cx="18" cy="18" r="9" fill="#C0392B"/>
+        <circle cx="18" cy="18" r="5" fill="#F5DEB3" opacity="0.7"/>
+        <circle cx="54" cy="18" r="9" fill="#C0392B"/>
+        <circle cx="54" cy="18" r="5" fill="#F5DEB3" opacity="0.7"/>
+        <!-- Eyes -->
+        <g class="blink-eye">
+          <ellipse cx="26" cy="34" rx="6" ry="6" fill="#1a1a1a"/>
+          <circle cx="27" cy="33" r="2" fill="white"/>
+        </g>
+        <g class="blink-eye2">
+          <ellipse cx="46" cy="34" rx="6" ry="6" fill="#1a1a1a"/>
+          <circle cx="47" cy="33" r="2" fill="white"/>
+        </g>
+        <!-- Nose small black -->
+        <ellipse cx="36" cy="42" rx="4" ry="3" fill="#1a1a1a"/>
+        <!-- Happy smile -->
+        <path d="M28 48 Q36 54 44 48" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Blush -->
+        <ellipse cx="16" cy="44" rx="6" ry="3.5" fill="#FF8A80" opacity="0.4"/>
+        <ellipse cx="56" cy="44" rx="6" ry="3.5" fill="#FF8A80" opacity="0.4"/>
+        <!-- Arms -->
+        <ellipse cx="14" cy="66" rx="7" ry="11" fill="#C0392B"/>
+        <ellipse cx="58" cy="66" rx="7" ry="11" fill="#C0392B"/>
+        <!-- Legs -->
+        <ellipse cx="26" cy="80" rx="8" ry="10" fill="#C0392B"/>
+        <ellipse cx="46" cy="80" rx="8" ry="10" fill="#C0392B"/>
+        <!-- Paws dark -->
+        <ellipse cx="26" cy="89" rx="7" ry="4" fill="#1a1a1a" opacity="0.6"/>
+        <ellipse cx="46" cy="89" rx="7" ry="4" fill="#1a1a1a" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow reveal">Domain Expansion Complete</div>
+    <h2 class="reveal">ENJOY YOUR DAYYYYYYYYYY ❤️✨</h2>
+  </section>
+
+  <footer class="site-footer">made with infinite affection, for Luna</footer>
+</div>
+
+<!-- ============== MODALS ============== -->
+<div class="modal-backdrop" id="image-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="image-modal-close">✕</button>
+    <img id="image-modal-img" src="" alt="memory" />
+  </div>
+</div>
+
+<div class="modal-backdrop" id="video-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="video-modal-close">✕</button>
+    <video id="video-modal-video" playsinline></video>
+    <div class="video-mute-hint">tap video to play / pause</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+/* =====================================================================
+   0. NAVIGATION HELPERS
+===================================================================== */
+function goTo(selector){
+  const el = document.querySelector(selector);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* =====================================================================
+   1. LOADING SCREEN
+===================================================================== */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loading-screen');
+    gsap.to(loader, {
+      opacity:0, duration:0.8, ease:'power2.out',
+      onComplete: () => { loader.style.display='none'; }
+    });
+  }, 1200);
+});
+
+/* =====================================================================
+   2. CURSOR GLOW
+===================================================================== */
+(function cursorGlow(){
+  const dot = document.getElementById('cursor-glow');
+  let mx = window.innerWidth/2, my = window.innerHeight/2;
+  let cx = mx, cy = my;
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('mousedown', () => dot.classList.add('expand'));
+  window.addEventListener('mouseup', () => dot.classList.remove('expand'));
+  function loop(){
+    cx += (mx - cx) * 0.16;
+    cy += (my - cy) * 0.16;
+    dot.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* =====================================================================
+   3. LIGHTNING FLASH
+===================================================================== */
+(function lightning(){
+  const flash = document.getElementById('lightning-flash');
+  function strike(){
+    gsap.timeline()
+      .to(flash, {opacity: 0.5 + Math.random()*0.3, duration:0.06})
+      .to(flash, {opacity:0, duration:0.18})
+      .to(flash, {opacity:0.3, duration:0.05, delay:0.05})
+      .to(flash, {opacity:0, duration:0.25});
+    setTimeout(strike, 7000 + Math.random()*9000);
+  }
+  setTimeout(strike, 4000);
+})();
+
+/* =====================================================================
+   4. THREE.JS PARTICLES
+===================================================================== */
+(function initThree(){
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.z = 60;
+
+  const PARTICLE_COUNT = 700;
+  const positions = new Float32Array(PARTICLE_COUNT * 3);
+  const colors = new Float32Array(PARTICLE_COUNT * 3);
+  const colorBlue = new THREE.Color(0x34d6ff);
+  const colorPurple = new THREE.Color(0xa565ff);
+
+  for(let i=0; i<PARTICLE_COUNT; i++){
+    positions[i*3]   = (Math.random()-0.5) * 160;
+    positions[i*3+1] = (Math.random()-0.5) * 160;
+    positions[i*3+2] = (Math.random()-0.5) * 160;
+    const c = Math.random() > 0.5 ? colorBlue : colorPurple;
+    colors[i*3] = c.r; colors[i*3+1] = c.g; colors[i*3+2] = c.b;
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const material = new THREE.PointsMaterial({
+    size: 0.7, vertexColors: true, transparent: true, opacity: 0.85,
+    sizeAttenuation: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+
+  const points = new THREE.Points(geometry, material);
+  scene.add(points);
+
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  function animate(){
+    points.rotation.y += 0.0009;
+    points.rotation.x += 0.0003;
+    camera.position.x += (mouseX * 8 - camera.position.x) * 0.03;
+    camera.position.y += (-mouseY * 8 - camera.position.y) * 0.03;
+    camera.lookAt(scene.position);
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* =====================================================================
+   5. DOM FLOATING PARTICLES
+===================================================================== */
+function spawnDomParticles(container, count, purpleRatio){
+  for(let i=0; i<count; i++){
+    const p = document.createElement('div');
+    p.className = 'dom-particle' + (Math.random() < purpleRatio ? ' purple' : '');
+    p.style.left = Math.random()*100 + '%';
+    p.style.bottom = (-10 - Math.random()*20) + '%';
+    p.style.animationDuration = (6 + Math.random()*8) + 's';
+    p.style.animationDelay = (Math.random()*8) + 's';
+    container.appendChild(p);
+  }
+}
+spawnDomParticles(document.getElementById('landing'), 26, 0.4);
+spawnDomParticles(document.getElementById('final-ending'), 30, 0.45);
+
+function spawnHearts(container, count){
+  const hearts = ['❤️','💙','💜'];
+  for(let i=0; i<count; i++){
+    const h = document.createElement('div');
+    h.className = 'heart-particle';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = Math.random()*100 + '%';
+    h.style.bottom = (-10 - Math.random()*10) + '%';
+    h.style.animationDuration = (8 + Math.random()*8) + 's';
+    h.style.animationDelay = (Math.random()*10) + 's';
+    container.appendChild(h);
+  }
+}
+spawnHearts(document.getElementById('page5'), 18);
+spawnHearts(document.getElementById('final-ending'), 12);
+
+/* =====================================================================
+   6. COUNTDOWN TIMER & AUTO-UNLOCK LOGIC
+===================================================================== */
+const BIRTHDAY_TARGET = new Date(new Date().getFullYear(), 5, 22, 0, 0, 0); // June 22 midnight
+
+function isBirthdayReached(){
+  return Date.now() >= BIRTHDAY_TARGET.getTime();
+}
+
+(function countdown(){
+  let target = new Date(new Date().getFullYear(), 5, 22, 0, 0, 0);
+  if(target.getTime() <= Date.now()){
+    target = new Date(new Date().getFullYear()+1, 5, 22, 0, 0, 0);
+  }
+  const els = {
+    days: document.getElementById('cd-days'),
+    hours: document.getElementById('cd-hours'),
+    mins: document.getElementById('cd-mins'),
+    secs: document.getElementById('cd-secs')
+  };
+  const wrap = document.getElementById('countdown');
+  const msg = document.getElementById('birthday-message');
+
+  function tick(){
+    const diff = target.getTime() - Date.now();
+    if(diff <= 0){
+      wrap.style.display = 'none'; msg.style.display = 'block';
+      clearInterval(intervalId); return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    els.days.textContent = String(d).padStart(2,'0');
+    els.hours.textContent = String(h).padStart(2,'0');
+    els.mins.textContent = String(m).padStart(2,'0');
+    els.secs.textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  const intervalId = setInterval(tick, 1000);
+})();
+
+/* =====================================================================
+   7. GATE NAVIGATION
+===================================================================== */
+const landingPanel = document.getElementById('landing');
+const passwordPanel = document.getElementById('password-screen');
+const gate = document.getElementById('gate');
+const mainContent = document.getElementById('main-content');
+
+document.getElementById('enter-btn').addEventListener('click', () => {
+  // If birthday has been reached, skip password and unlock directly
+  if(isBirthdayReached()){
+    unlockSite();
+    return;
+  }
+  landingPanel.classList.add('is-hidden');
+  passwordPanel.classList.remove('is-hidden');
+  setTimeout(() => document.getElementById('password-input').focus(), 400);
+});
+
+document.getElementById('back-to-landing-btn').addEventListener('click', () => {
+  passwordPanel.classList.add('is-hidden');
+  landingPanel.classList.remove('is-hidden');
+});
+
+const correctPassword = '252';
+const pwInput = document.getElementById('password-input');
+const pwError = document.getElementById('password-error');
+
+function attemptUnlock(){
+  if(pwInput.value.trim() === correctPassword){
+    unlockSite();
+  } else {
+    pwError.style.opacity = '1';
+    const card = document.querySelector('#password-screen .card');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    pwInput.value=''; pwInput.focus();
+    setTimeout(() => { pwError.style.opacity = '0'; }, 1600);
+  }
+}
+document.getElementById('password-submit').addEventListener('click', attemptUnlock);
+pwInput.addEventListener('keydown', e => { if(e.key === 'Enter') attemptUnlock(); });
+
+function unlockSite(){
+  gsap.to(gate, {
+    opacity: 0, duration: 0.9, ease:'power2.inOut',
+    onComplete: () => {
+      gate.style.display='none';
+      document.body.style.overflow='auto';
+      mainContent.classList.add('unlocked');
+      gsap.fromTo(mainContent, {opacity:0}, {opacity:1, duration:0.9});
+    }
+  });
+}
+
+document.getElementById('back-2').addEventListener('click', () => {
+  gate.style.display='flex';
+  gsap.to(gate, {opacity:1, duration:0.6});
+  landingPanel.classList.remove('is-hidden');
+  passwordPanel.classList.add('is-hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* =====================================================================
+   8. PAGE 2 — text swap + panda reveal
+===================================================================== */
+document.getElementById('correct-text-btn').addEventListener('click', function(){
+  const heading = document.getElementById('p2-heading');
+  gsap.to(heading, {opacity:0, y:-12, duration:0.4, onComplete: () => {
+    heading.innerHTML = 'Ohh Sorry...<br>It\'s YOUR Birthday ❤️';
+    gsap.fromTo(heading, {opacity:0, y:12}, {opacity:1, y:0, duration:0.5});
+  }});
+  this.style.display='none';
+  const row = document.getElementById('panda-row');
+  row.style.display='flex';
+  gsap.fromTo(row, {opacity:0, y:20}, {opacity:1, y:0, duration:0.6, delay:0.3});
+  document.getElementById('aage-chale-2').style.display='inline-flex';
+});
+
+document.getElementById('aage-chale-2').addEventListener('click', () => goTo('#page3'));
+document.getElementById('back-3').addEventListener('click', () => goTo('#page2'));
+document.getElementById('aage-chale-3').addEventListener('click', () => goTo('#page4'));
+document.getElementById('back-4').addEventListener('click', () => goTo('#page3'));
+document.getElementById('next-page-4').addEventListener('click', () => goTo('#page5'));
+document.getElementById('back-5').addEventListener('click', () => goTo('#page4'));
+
+/* =====================================================================
+   9. LETTER PASSWORD GATE (always active, password: anu)
+===================================================================== */
+const LETTER_PASSWORD = 'anu';
+const letterGate = document.getElementById('letter-gate');
+const letterContent = document.getElementById('letter-content');
+const letterPwInput = document.getElementById('letter-password-input');
+const letterPwError = document.getElementById('letter-password-error');
+
+function attemptLetterUnlock(){
+  if(letterPwInput.value.trim().toLowerCase() === LETTER_PASSWORD){
+    gsap.to(letterGate, {opacity:0, y:-20, duration:0.5, onComplete: () => {
+      letterGate.style.display='none';
+      letterContent.style.display='block';
+      gsap.fromTo(letterContent, {opacity:0, y:30}, {opacity:1, y:0, duration:0.7});
+    }});
+  } else {
+    letterPwError.style.opacity='1';
+    const card = letterGate.querySelector('.card');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    letterPwInput.value=''; letterPwInput.focus();
+    setTimeout(() => { letterPwError.style.opacity='0'; }, 1800);
+  }
+}
+document.getElementById('letter-password-submit').addEventListener('click', attemptLetterUnlock);
+letterPwInput.addEventListener('keydown', e => { if(e.key==='Enter') attemptLetterUnlock(); });
+
+/* =====================================================================
+   10. GALLERY — 10 LOCAL IMAGES in sequence
+===================================================================== */
+const galleryGrid = document.getElementById('gallery-grid');
+const galleryCoverLine = 'Ahmmm Ye Dekhni Hai Kya? 😏';
+
+for(let i=1; i<=10; i++){
+  const card = document.createElement('div');
+  card.className = 'gallery-card';
+  const imgSrc = `image/image${i}.jpeg`;
+  card.innerHTML = `
+    <img src="${imgSrc}" alt="memory ${i}" loading="lazy" />
+    <div class="gallery-cover-text">${galleryCoverLine}</div>
+  `;
+  card.addEventListener('click', (function(src){
+    return function(){ openImageModal(src); };
+  })(imgSrc));
+  galleryGrid.appendChild(card);
+}
+
+const imageModal = document.getElementById('image-modal');
+const imageModalImg = document.getElementById('image-modal-img');
+function openImageModal(src){
+  imageModalImg.src = src;
+  imageModal.classList.add('open');
+}
+function closeImageModal(){
+  imageModal.classList.remove('open');
+  setTimeout(() => { imageModalImg.src=''; }, 300);
+}
+document.getElementById('image-modal-close').addEventListener('click', closeImageModal);
+imageModal.addEventListener('click', e => { if(e.target === imageModal) closeImageModal(); });
+
+/* =====================================================================
+   11. VIDEOS — 10 local videos in sequence (vdo/1.mp4 to vdo/10.mp4)
+===================================================================== */
+const videoGrid = document.getElementById('video-grid');
+
+for(let i=1; i<=10; i++){
+  const card = document.createElement('div');
+  card.className = 'video-card';
+  const videoSrc = `vdo/${i}.mp4`;
+  card.innerHTML = `
+    <div class="play-glyph"></div>
+    <div class="vlabel">Memory ${String(i).padStart(2,'0')}</div>
+  `;
+  card.addEventListener('click', (function(src){
+    return function(){ openVideoModal(src); };
+  })(videoSrc));
+  videoGrid.appendChild(card);
+}
+
+const videoModal = document.getElementById('video-modal');
+const videoModalVideo = document.getElementById('video-modal-video');
+
+function openVideoModal(src){
+  videoModalVideo.src = src;
+  videoModalVideo.removeAttribute('controls');
+  videoModal.classList.add('open');
+  videoModalVideo.play().catch(()=>{});
+}
+function closeVideoModal(){
+  videoModal.classList.remove('open');
+  videoModalVideo.pause();
+  setTimeout(() => { videoModalVideo.src=''; }, 300);
+}
+videoModalVideo.addEventListener('click', () => {
+  if(videoModalVideo.paused) videoModalVideo.play(); else videoModalVideo.pause();
+});
+document.getElementById('video-modal-close').addEventListener('click', closeVideoModal);
+videoModal.addEventListener('click', e => { if(e.target === videoModal) closeVideoModal(); });
+
+window.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeImageModal(); closeVideoModal(); }
+});
+
+/* =====================================================================
+   12. SCROLL REVEAL ANIMATIONS
+===================================================================== */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('in-view');
+  });
+}, {threshold:0.15});
+revealEls.forEach(el => observer.observe(el));
+
+/* =====================================================================
+   13. PARALLAX ON ENERGY RINGS
+===================================================================== */
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  document.querySelectorAll('.energy-ring').forEach((ring, idx) => {
+    const speed = (idx % 2 === 0) ? 0.04 : -0.03;
+    ring.style.marginTop = (y * speed) + 'px';
+  });
+}, {passive:true});
+
+/* =====================================================================
+   14. SMOOTH SECTION TRANSITIONS (enhanced)
+===================================================================== */
+(function sectionTransitions(){
+  const sections = document.querySelectorAll('.section');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        gsap.to(entry.target, {
+          '--section-opacity': 1, duration: 0.6, ease: 'power2.out'
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(s => sectionObserver.observe(s));
+})();
+</script>
+
+</body>
+</html>
